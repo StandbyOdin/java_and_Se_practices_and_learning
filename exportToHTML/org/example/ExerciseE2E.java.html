@@ -1,0 +1,73 @@
+<html>
+<head>
+<title>ExerciseE2E.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+.s5 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+ExerciseE2E.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">org</span><span class="s2">.</span><span class="s1">example</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">openqa</span><span class="s2">.</span><span class="s1">selenium</span><span class="s2">.</span><span class="s1">By</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">openqa</span><span class="s2">.</span><span class="s1">selenium</span><span class="s2">.</span><span class="s1">WebDriver</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">openqa</span><span class="s2">.</span><span class="s1">selenium</span><span class="s2">.</span><span class="s1">WebElement</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">openqa</span><span class="s2">.</span><span class="s1">selenium</span><span class="s2">.</span><span class="s1">chrome</span><span class="s2">.</span><span class="s1">ChromeDriver</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">openqa</span><span class="s2">.</span><span class="s1">selenium</span><span class="s2">.</span><span class="s1">support</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">ExpectedConditions</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">openqa</span><span class="s2">.</span><span class="s1">selenium</span><span class="s2">.</span><span class="s1">support</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">Select</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">openqa</span><span class="s2">.</span><span class="s1">selenium</span><span class="s2">.</span><span class="s1">support</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">WebDriverWait</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">time</span><span class="s2">.</span><span class="s1">Duration</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Arrays</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">ExerciseE2E </span><span class="s2">{</span>
+    <span class="s0">public static void </span><span class="s1">main</span><span class="s2">(</span><span class="s1">String</span><span class="s2">[] </span><span class="s1">args</span><span class="s2">) </span><span class="s0">throws </span><span class="s1">InterruptedException </span><span class="s2">{</span>
+        <span class="s1">WebDriver driver </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ChromeDriver</span><span class="s2">();</span>
+        <span class="s1">driver</span><span class="s2">.</span><span class="s1">manage</span><span class="s2">().</span><span class="s1">window</span><span class="s2">().</span><span class="s1">maximize</span><span class="s2">();</span>
+        <span class="s1">driver</span><span class="s2">.</span><span class="s1">manage</span><span class="s2">().</span><span class="s1">timeouts</span><span class="s2">().</span><span class="s1">implicitlyWait</span><span class="s2">(</span><span class="s1">Duration</span><span class="s2">.</span><span class="s1">ofSeconds</span><span class="s2">(</span><span class="s3">10</span><span class="s2">));</span>
+        <span class="s1">WebDriverWait wait </span><span class="s2">= </span><span class="s0">new </span><span class="s1">WebDriverWait</span><span class="s2">(</span><span class="s1">driver</span><span class="s2">, </span><span class="s1">Duration</span><span class="s2">.</span><span class="s1">ofSeconds</span><span class="s2">(</span><span class="s3">5</span><span class="s2">));</span>
+        <span class="s1">String</span><span class="s2">[] </span><span class="s1">password </span><span class="s2">= </span><span class="s1">getPassword</span><span class="s2">(</span><span class="s1">driver</span><span class="s2">);</span>
+        <span class="s1">String</span><span class="s2">[] </span><span class="s1">username </span><span class="s2">= </span><span class="s1">getUsername</span><span class="s2">(</span><span class="s1">driver</span><span class="s2">);</span>
+        <span class="s1">driver</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s4">&quot;https://rahulshettyacademy.com/loginpagePractise/&quot;</span><span class="s2">);</span>
+        <span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">By</span><span class="s2">.</span><span class="s1">id</span><span class="s2">(</span><span class="s4">&quot;username&quot;</span><span class="s2">)).</span><span class="s1">sendKeys</span><span class="s2">(</span><span class="s1">username</span><span class="s2">);</span>
+        <span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">By</span><span class="s2">.</span><span class="s1">id</span><span class="s2">(</span><span class="s4">&quot;password&quot;</span><span class="s2">)).</span><span class="s1">sendKeys</span><span class="s2">(</span><span class="s1">password</span><span class="s2">);</span>
+        <span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">By</span><span class="s2">.</span><span class="s1">xpath</span><span class="s2">(</span><span class="s4">&quot;//label[2]//span[2]&quot;</span><span class="s2">)).</span><span class="s1">click</span><span class="s2">();</span>
+        <span class="s1">wait</span><span class="s2">.</span><span class="s1">until</span><span class="s2">(</span><span class="s1">ExpectedConditions</span><span class="s2">.</span><span class="s1">visibilityOf</span><span class="s2">(</span><span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">By</span><span class="s2">.</span><span class="s1">id</span><span class="s2">(</span><span class="s4">&quot;okayBtn&quot;</span><span class="s2">)))).</span><span class="s1">click</span><span class="s2">();</span>
+        <span class="s1">WebElement StaticDropdown </span><span class="s2">= </span><span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">By</span><span class="s2">.</span><span class="s1">xpath</span><span class="s2">(</span><span class="s4">&quot;//select[@class='form-control']&quot;</span><span class="s2">));</span>
+        <span class="s1">Select dropdown </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Select</span><span class="s2">(</span><span class="s1">StaticDropdown</span><span class="s2">);</span>
+        <span class="s1">dropdown</span><span class="s2">.</span><span class="s1">selectByIndex</span><span class="s2">(</span><span class="s3">2</span><span class="s2">);</span>
+        <span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">By</span><span class="s2">.</span><span class="s1">id</span><span class="s2">(</span><span class="s4">&quot;terms&quot;</span><span class="s2">)).</span><span class="s1">click</span><span class="s2">();</span>
+        <span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">By</span><span class="s2">.</span><span class="s1">id</span><span class="s2">(</span><span class="s4">&quot;signInBtn&quot;</span><span class="s2">)).</span><span class="s1">click</span><span class="s2">();</span>
+
+
+    <span class="s2">}</span>
+    <span class="s0">public static </span><span class="s1">String</span><span class="s2">[] </span><span class="s1">getUsername</span><span class="s2">(</span><span class="s1">WebDriver driver</span><span class="s2">){</span>
+        <span class="s1">driver</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s4">&quot;https://rahulshettyacademy.com/loginpagePractise/&quot;</span><span class="s2">);</span>
+        <span class="s1">String resourcePasswordAndUsername </span><span class="s2">= </span><span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">By</span><span class="s2">.</span><span class="s1">xpath</span><span class="s2">(</span><span class="s4">&quot;//p[@class='text-center text-white']&quot;</span><span class="s2">)).</span><span class="s1">getText</span><span class="s2">();</span>
+        <span class="s1">String</span><span class="s2">[] </span><span class="s1">getUsername </span><span class="s2">= </span><span class="s1">resourcePasswordAndUsername</span><span class="s2">.</span><span class="s1">split</span><span class="s2">(</span><span class="s4">&quot;and&quot;</span><span class="s2">);</span>
+        <span class="s1">String</span><span class="s2">[] </span><span class="s1">username </span><span class="s2">= </span><span class="s1">getUsername</span><span class="s2">[</span><span class="s3">0</span><span class="s2">].</span><span class="s1">split</span><span class="s2">(</span><span class="s4">&quot;is&quot;</span><span class="s2">);</span>
+        <span class="s0">return </span><span class="s1">username</span><span class="s2">[</span><span class="s3">1</span><span class="s2">].</span><span class="s1">split</span><span class="s2">(</span><span class="s4">&quot; &quot;</span><span class="s2">);</span>
+    <span class="s2">}</span>
+    <span class="s0">public static </span><span class="s1">String</span><span class="s2">[] </span><span class="s1">getPassword</span><span class="s2">(</span><span class="s1">WebDriver driver</span><span class="s2">) {</span>
+        <span class="s1">driver</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s4">&quot;https://rahulshettyacademy.com/loginpagePractise/&quot;</span><span class="s2">);</span>
+        <span class="s1">String resourcePasswordAndUsername </span><span class="s2">= </span><span class="s1">driver</span><span class="s2">.</span><span class="s1">findElement</span><span class="s2">(</span><span class="s1">By</span><span class="s2">.</span><span class="s1">xpath</span><span class="s2">(</span><span class="s4">&quot;//p[@class='text-center text-white']&quot;</span><span class="s2">)).</span><span class="s1">getText</span><span class="s2">();</span>
+        <span class="s1">String</span><span class="s2">[] </span><span class="s1">getPassword </span><span class="s2">= </span><span class="s1">resourcePasswordAndUsername</span><span class="s2">.</span><span class="s1">split</span><span class="s2">(</span><span class="s4">&quot;and&quot;</span><span class="s2">);</span>
+        <span class="s1">String</span><span class="s2">[] </span><span class="s1">password </span><span class="s2">= </span><span class="s1">getPassword</span><span class="s2">[</span><span class="s3">1</span><span class="s2">].</span><span class="s1">split</span><span class="s2">(</span><span class="s4">&quot;is&quot;</span><span class="s2">);</span>
+        <span class="s5">//return password[1].split(&quot; &quot;);</span>
+        <span class="s1">String</span><span class="s2">[] </span><span class="s1">pass </span><span class="s2">= </span><span class="s1">password</span><span class="s2">;</span>
+
+    <span class="s2">}</span>
+
+<span class="s2">}</span></pre>
+</body>
+</html>
